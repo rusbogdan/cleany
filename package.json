@@ -1,0 +1,14 @@
+{
+  "name": "cleany",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "bake": "node scripts/bake.cjs",
+    "test": "node tests/game.cjs",
+    "export": "node scripts/export.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}
