@@ -32,7 +32,7 @@
 </svg>
 <div id="loading"><svg><use href="#star"/></svg>Cleany<small>Alidomia</small></div>
 <main id="play" hidden>
- <div id="backdrop"></div>
+ <canvas id="backdrop" width="60" height="40" aria-hidden="true"></canvas>
  <p id="story"></p>
  <div id="scene">
   <img id="room" alt="" draggable="false">
@@ -50,7 +50,7 @@
   <div class="right"><button class="round" id="tune"><svg><use href="#music"/></svg></button><button class="round" id="settings"><svg><use href="#gear"/></svg></button></div>
  </header>
  <footer>
-  <div id="task"><svg><use href="#hand"/></svg><span id="action" aria-live="polite"></span></div>
+  <div id="task"><svg><use href="#hand"/></svg><div><small id="toolName"></small><span id="action" aria-live="polite"></span></div></div>
   <nav id="tray"></nav>
   <button class="round" id="hint"><svg><use href="#bulb"/></svg></button>
  </footer>

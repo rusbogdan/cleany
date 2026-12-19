@@ -86,7 +86,7 @@
     const message=room<2?tr(tool===3&&room?'scrape':'action'+tool):
       tool===3?finishLabels[job.finish][data.lang]:tr(['clear','wash','scrub'][tool]);
     $('action').textContent=percent===100?tr('done'):message;
-    $('task').dataset.tool=room>=2&&percent!==100?activeTool().name[data.lang]:'';
+    $('toolName').textContent=room>=2&&percent!==100?activeTool().name[data.lang]:'';
     const friend=$('friend');
     if(room>=2){
       const pose=percent===100?2:[0,1,3,0][tool];
@@ -168,7 +168,16 @@
     if(!sprites.star)for(const [name,info] of Object.entries(icons))sprites[name]=tile(info);
     room=n;job=target;
     if(reset)data.saves[n]={star:!!data.saves[n]?.star};
-    $('backdrop').style.backgroundImage='url("'+url+'")';
+    // Soften the decorative extension once per job. Avoid a full-screen
+    // blur pass and its extra GPU surface on high-density phones.
+    const bg=$('backdrop').getContext('2d');
+    bg.imageSmoothingQuality='high';
+    let samples=0;
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+      bg.globalAlpha=1/++samples;
+      bg.drawImage($('room'),i-1,j-1,62,42);
+    }
+    bg.globalAlpha=1;
     $('bench').hidden=!job.item;$('friend').hidden=$('shadow').hidden=n<2;
     scene.classList.toggle('work',!!job.item);
     scene.classList.toggle('enchanted',job.magic);
@@ -184,7 +193,7 @@
     }
     const saved=data.saves[room]?.tool||0;
     tool=left[saved]?saved:Math.max(0,left.findIndex(Boolean));
-    pool.length=0;hints=[];misses=0;resize();setAudio();summary();labels();save();
+    pool.length=0;hints=[];misses=0;setAudio();summary();labels();resize();save();
     loading=false;
     if(percent===100)show('win');
   }
@@ -205,6 +214,30 @@
   const pool=[],cap=reduced?22:lean?80:210;
   let frame=0,last=0,hints=[];
   function resize(){
+    const play=$('play');
+    if(play.hidden)return;
+    const {width:w,height:h,top}=play.getBoundingClientRect();
+    if(!w||!h)return;
+    const compact=w<460||w<=h*1.1;
+    const wide=!compact&&w>=1.85*h&&h>=270;
+    play.classList.toggle('wide',wide);
+    play.classList.toggle('compact',compact);
+    const unit=compact?Math.min(w/57,h/78):Math.min(w/100,h/60);
+    play.style.setProperty('--scale',unit+'px');
+    // The full width and rows 120..870 contain all interactive artwork.
+    // Share a single illustration rectangle between layers, FX and input.
+    const gap=Math.max(6,unit);
+    const start=play.querySelector('header').getBoundingClientRect().bottom-top+gap;
+    const end=wide?h-gap:play.querySelector('footer').getBoundingClientRect().top-top-gap;
+    const left=wide?21*unit:0,right=wide?15*unit:0;
+    const scale=Math.min((w-left-right)/1536,Math.max(1,end-start)/750);
+    const y=(start+end)/2-495*scale;
+    Object.assign(scene.style,{width:1536*scale+'px',height:1024*scale+'px',
+      left:(w+left-right-1536*scale)/2+'px',top:y+'px'});
+    const text=$('story');
+    text.style.display='block';
+    text.style.top=(start+y)/2+'px';
+    if(text.offsetHeight+2*gap>y-start)text.style.display='none';
     fx.width=Math.min(lean?896:1728,Math.ceil(scene.clientWidth*Math.min(devicePixelRatio,lean?1.25:2)));
     fx.height=Math.round(fx.width/1.5);
     ctx.setTransform(fx.width/1536,0,0,fx.height/1024,0,0);
@@ -358,11 +391,16 @@
   });
   document.addEventListener('pointermove',e=>{
     if(pointer!==e.pointerId)return;
-    if(fromTray&&e.clientY>$('tray').getBoundingClientRect().top)return;
+    if(fromTray){
+      const tray=$('tray').getBoundingClientRect();
+      if($('play').classList.contains('wide')?e.clientX>=tray.left:e.clientY>=tray.top)return;
+    }
     fromTray=false;$('held').hidden=false;stroke(e);
   });
   for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,end);
   window.addEventListener('resize',()=>{stop();resize()});
+  const layoutObserver=new ResizeObserver(()=>{if(pointer===null)resize()});
+  for(const el of document.querySelectorAll('#play,header,footer'))layoutObserver.observe(el);
   document.addEventListener('pointerdown',AudioGarden.start,true);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){stop();if(patches.length)save();AudioGarden.pause()}

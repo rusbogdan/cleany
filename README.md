@@ -1,10 +1,18 @@
 # Cleany · Alidomia
 
-**0.2.0** is a free, offline cleaning and restoration game set in [Puzzley’s Alidomia](https://github.com/rusbogdan/puzzley/blob/main/docs/alidomia.md). Tap the house to explore all 122 jobs. Each of the 12 worlds has two rooms and eight objects, alongside the two original starter rooms. All are available immediately. Each completed job earns a permanent star.
+## Download 0.2.1
+
+- [Cleany Preview for Android](https://github.com/rusbogdan/cleany/raw/refs/heads/main/downloads/cleany-v0.2.1-debug.apk) (15 MiB). This test APK runs offline.
+- [Browser ZIP](https://github.com/rusbogdan/cleany/raw/refs/heads/main/downloads/cleany-v0.2.1-web.zip) or [single HTML file](https://raw.githubusercontent.com/rusbogdan/cleany/main/downloads/cleany-v0.2.1-web.html). Extract the ZIP or save the HTML, then open the file in your browser.
+- [Phone testing guide](WEB-DOWNLOAD.md) · [SHA-256 checksums](downloads/SHA256SUMS)
+
+## Explore Alidomia
+
+**0.2.1** is a free, offline cleaning and restoration game set in [Puzzley’s Alidomia](https://github.com/rusbogdan/puzzley/blob/main/docs/alidomia.md). Tap the house to explore all 122 jobs. Each of the 12 worlds has two rooms and eight objects, alongside the two original starter rooms. All are available immediately. Each completed job earns a permanent star.
 
 Drag a tool from the tray or pick one and swipe over the mess. Tap the lamp for a hint. Progress saves locally. The gear opens language, audio and restart controls. English and Romanian are included.
 
-![Moon Palace on the Android emulator](docs/moon-palace.jpg)
+![Moon Palace on a wide screen](docs/moon-palace.jpg)
 
 The 48 tools include 24 magical and 24 everyday implements. Four tools are available per job. Clear debris, lather the stains, scrub away foam and finish by repairing the material. The finishing tasks include mending fabric, restoring paint, sealing cracks, smoothing dents and polishing surfaces. The jobs use the same touch-and-drag controls.
 
@@ -57,11 +65,15 @@ python android/build.py
 ```
 
 - `out/cleany-preview.apk` installs as `com.rusbogdan.cleany.preview` with a local test signature. Keep the ignored test key to update this preview.
-- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 2. Validate the package name and version before signing with the publisher’s upload key.
+- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 3. Validate the package name and version before signing with the publisher’s upload key.
 
 The shell targets API 36 with an API 21 install floor and requires a Chromium-based WebView 88 or newer. It requests landscape and allows either landscape direction. Browser layouts support portrait as well. There are no requested Android permissions, network services, accounts, ads, analytics or in-app purchases. The game stores room progress, sound settings and language in local storage.
 
 ### Rendering and verification
+
+The room, masks and particles use a single 1536 × 1024 coordinate system. The game fits all active areas between controls and fills unused space with a soft extension of the artwork. Wide phones put tools along the right edge.
+
+Run `npm run test:layout` or `node tests/layout.cjs out/Cleany.html` after export. The tests check the occupied cells of every job and rotate a starter room, a companion room and a workbench through 67 viewport sizes in Chromium and WebKit. Six additional high-density cases simulate cutouts and system bars.
 
 Static plates sit underneath small Canvas 2D patches. Cleaning changes only the touched patches. A separate effects canvas draws particles under gravity and stops when the last effect ends. At four logical processors or fewer, or up to 4 GiB of reported device memory, effects use a maximum width of 896 pixels and 80 active particles instead of 1728 pixels and 210. Reduced motion limits particles to 22. Two original scores combine bass, broken chords and melody. The Web Audio mixer reduces voices on constrained devices, synthesizes the tools live and suspends in the background.
 

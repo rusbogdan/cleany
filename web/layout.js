@@ -29,7 +29,9 @@ const Placement=(()=>{
  ];
  function place(base,x,y){return {...base,x:x-base.width/2,y:y-base.height/2}}
  function layout(n){
-   if(n<2)return grids[n];
+   // The starter cobweb tiles have transparent margins beyond the artwork.
+   // Move the entire tile inside so every saved cell remains reachable.
+   if(n<2)return grids[n].map(p=>({...p,x:Math.max(0,Math.min(p.x,1536-p.width))}));
    const {item,bg,finish,magic,world,slot,kit}=Book.scenes[n];
    const [a,b,damage,loose]=grids;
    const dirt=loose[[4,1,0,4,2,1,3,0,3,4,1,5][world]];

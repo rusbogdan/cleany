@@ -1,0 +1,4 @@
+downloads/*.html binary
+downloads/*.apk binary
+downloads/*.zip binary
+downloads/SHA256SUMS text eol=lf
