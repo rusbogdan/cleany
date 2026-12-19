@@ -16,7 +16,10 @@ async function play(engine,small){
     if(small)await p.addInitScript(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>2}));
     await p.goto(pageURL);
     await p.locator('.tool').first().waitFor({timeout:5000});
-    const percent=async()=>parseInt(await p.textContent('#percent'));
+    const percent=async()=>{
+      await p.waitForSelector('#play:not([hidden])');
+      return parseInt(await p.textContent('#percent'));
+    };
     const photo=async name=>p.screenshot({path:'out/'+engine.name()+'-'+name+'.jpg',quality:90});
     const active=()=>p.locator('.tool[aria-pressed=true]').getAttribute('title');
     const tool=i=>p.locator('.tool').nth(i);

@@ -19,6 +19,7 @@ const fs=require('node:fs');
         };
         window.setInterval=fn=>{window.advance=fn;return 1};
       });
+      await page.addScriptTag({path:'web/book.js'});
       await page.addScriptTag({path:'web/audio.js'});
       const data=await page.evaluate(async room=>{
         AudioGarden.configure(room,true,true,room===1);
@@ -27,7 +28,7 @@ const fs=require('node:fs');
         for(let i=1;i<120;i++){
           await offline.suspend(i/10);
           advance();
-          if(i>=30&&i<110&&i%20<12)AudioGarden.touch(Math.floor((i-30)/20),1);
+          if(i>=30&&i<110&&(i-30)%20<12)AudioGarden.touch(room*4+Math.floor((i-30)/20),1);
           if(i===110)AudioGarden.chime(true);
           await offline.resume();
         }
@@ -58,5 +59,36 @@ const fs=require('node:fs');
       fs.writeFileSync('out/room'+room+'.wav',Buffer.concat([header,pcm]));
       await page.close();
     }
+    // Disable the score and replay every tool with the same noise seed.
+    // Distinct buffers should come from the tool, not random fluctuations.
+    const page=await browser.newPage();
+    await page.addScriptTag({path:'web/book.js'});
+    const profiles=await page.evaluate(async src=>{
+      const render=Function('window','Math',src+'; return AudioGarden');
+      const hashes=new Set(),rms=[];
+      for(const {id} of Book.tools){
+        const ctx=new OfflineAudioContext(1,24000,24000);
+        const math=Object.create(Math);
+        let seed=812;
+        math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+        const voice=render({AudioContext:function(){return new Proxy(ctx,{get(t,k){
+          if(k==='state')return 'running';
+          return typeof t[k]==='function'?t[k].bind(t):t[k];
+        }})}},math);
+        voice.configure(0,false,true,true);
+        voice.start();voice.touch(id,1);
+        const samples=(await ctx.startRendering()).getChannelData(0);
+        let sum=0,hash=1;
+        for(const x of samples){
+          sum+=x*x;
+          hash=Math.imul(hash^(x*32768|0),16777619);
+        }
+        rms.push(10*Math.log10(sum/samples.length));hashes.add(hash);
+      }
+      return {unique:hashes.size,min:Math.min(...rms),max:Math.max(...rms)};
+    },fs.readFileSync('web/audio.js','utf8'));
+    console.log(profiles);
+    assert.equal(profiles.unique,48);
+    assert(profiles.min> -85&&profiles.max< -25);
   }finally{await browser.close()}
 })();

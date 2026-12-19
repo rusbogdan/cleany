@@ -46,7 +46,7 @@ def build(stage, preview):
     classes.mkdir()
     dex.mkdir()
     OUT.mkdir(exist_ok=True)
-    if len(list((ASSETS / "art").glob("*.webp"))) != 11:
+    if len(list((ASSETS / "art").glob("*.webp"))) != 349:
         raise ValueError("Incomplete artwork pack")
     shutil.copytree(ASSETS, stage / "assets/web")
     xml = (ANDROID / "AndroidManifest.xml").read_text(encoding="utf-8")

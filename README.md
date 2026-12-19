@@ -1,6 +1,24 @@
 # Cleany · Alidomia
 
-**0.1.0** is a free, offline cleaning game set in [Puzzley’s Alidomia](https://github.com/rusbogdan/puzzley/blob/main/docs/alidomia.md). Drag a tool from the tray or pick one and swipe over the mess. Tap the lamp for a hint and the house to switch rooms. Progress in each room saves locally. The gear opens language, audio and restart controls. English and Romanian are included.
+**0.2.0** is a free, offline cleaning and restoration game set in [Puzzley’s Alidomia](https://github.com/rusbogdan/puzzley/blob/main/docs/alidomia.md). Tap the house to explore all 122 jobs. Each of the 12 worlds has two rooms and eight objects, alongside the two original starter rooms. All are available immediately. Each completed job earns a permanent star.
+
+Drag a tool from the tray or pick one and swipe over the mess. Tap the lamp for a hint. Progress saves locally. The gear opens language, audio and restart controls. English and Romanian are included.
+
+![Moon Palace on the Android emulator](docs/moon-palace.jpg)
+
+The 48 tools include 24 magical and 24 everyday implements. Four tools are available per job. Clear debris, lather the stains, scrub away foam and finish by repairing the material. The finishing tasks include mending fabric, restoring paint, sealing cracks, smoothing dents and polishing surfaces. The jobs use the same touch-and-drag controls.
+
+![Aru inspects the damage in Sunrise House](docs/aru.jpg)
+
+![Nox and the night globe](docs/night-globe.jpg)
+
+The eight returning friends use the eyes, colors, markings and accessories from Puzzley’s vector drawings. [Cleany’s character source](art/friends.js) changes the poses and adds lenses, buckets, cloths and celebration stars. The original two rooms keep their painted character art.
+
+![Bip helps with an apple barrel](docs/apple-barrel.jpg)
+
+![Azura inspects a toy sheep in Cube Valley](docs/block-sheep.jpg)
+
+## Starter rooms
 
 ![Bambus and his treasure chest in Verdis](docs/bambus.jpg)
 
@@ -20,12 +38,14 @@ Use Node 22.14 or compatible for the development commands below. The artwork and
 npm ci
 npx playwright install chromium webkit
 npm test
-node tests/audio.cjs
 npm run export
 node tests/game.cjs --export
+node tests/campaign.cjs --webkit --export
 ```
 
-The room plates and tool icons are WebP files in [web/art](web/art). See [art notes and generation prompts](art/README.md). [art/paint.js](art/paint.js) draws the dirt, webs, paw prints, dust creatures, foam bubbles and particle sprites. After changing those drawings or coordinates, use `npm run bake` to recreate the sprite sheet and occupancy masks. Keep cell layout changes in mind when migrating saves. [Nunito](web/OFL.txt) is bundled under the SIL Open Font License.
+The WebP room plates, objects and tool icons are in [web/art](web/art). The built-in image generator produced the [original](art/README.md) and [expansion](art/expansion.md) sheets. [The catalogue](web/book.js) lists the world, companion, finishing task and tool selection. The character sources adapt the cast and unicorn drawings from Puzzley.
+
+After changing the drawings in [art](art), rerun `npm run bake` to rebuild sprites, characters, thumbnails, softened room backgrounds and occupancy masks. [The layout code](web/layout.js) positions dirt on the furniture. [The object baker](scripts/objects.cjs) samples each silhouette to position the damage on solid parts. Keep cell layout and scene order stable when migrating saves. [Nunito](web/OFL.txt) is bundled under the SIL Open Font License.
 
 ### Android
 
@@ -37,7 +57,7 @@ python android/build.py
 ```
 
 - `out/cleany-preview.apk` installs as `com.rusbogdan.cleany.preview` with a local test signature. Keep the ignored test key to update this preview.
-- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 1. Validate the package name and version before signing with the publisher’s upload key.
+- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 2. Validate the package name and version before signing with the publisher’s upload key.
 
 The shell targets API 36 with an API 21 install floor and requires a Chromium-based WebView 88 or newer. It requests landscape and allows either landscape direction. Browser layouts support portrait as well. There are no requested Android permissions, network services, accounts, ads, analytics or in-app purchases. The game stores room progress, sound settings and language in local storage.
 
@@ -45,6 +65,6 @@ The shell targets API 36 with an API 21 install floor and requires a Chromium-ba
 
 Static plates sit underneath small Canvas 2D patches. Cleaning changes only the touched patches. A separate effects canvas draws particles under gravity and stops when the last effect ends. At four logical processors or fewer, or up to 4 GiB of reported device memory, effects use a maximum width of 896 pixels and 80 active particles instead of 1728 pixels and 210. Reduced motion limits particles to 22. Two original scores combine bass, broken chords and melody. The Web Audio mixer reduces voices on constrained devices, synthesizes the tools live and suspends in the background.
 
-Chromium and WebKit tests cover both finishes, wet-patch restoration, dragging from the tray, tool order, room switching, replay, language, sound controls and offline loading. WebKit runs with two reported cores. Audio tests render 12 seconds per room, including the tools and completion notes, into `out/room0.wav` and `out/room1.wav`.
+The campaign test opens all 122 jobs via the picker, sends synthetic pointer strokes through all four tools and verifies 122 saved stars after reload. It checks unique particle images and runs with two reported cores. Separate Chromium and WebKit touch tests use browser input to check both starter rooms, wet-patch restoration, dragging from the tray, tool order, switching, replay, language, sound and offline loading. The audio test renders two 12-second mixes and compares all 48 tool outputs with music disabled and the same noise seed.
 
-The Android 14 emulator ran the preview, switched rooms, removed paint by touch and restored the scrape on relaunch. An earlier build hit an unresponsive-app warning during emulator startup. Pre-rendering the art and masks reduced the work on launch. Cold starts still showed dropped frames on the emulator. Before publishing, profile cold start, audio, sustained swiping, frame times and memory on older physical phones. Verify store listing, rights, privacy and audience settings, then sign and test the distribution bundle. No Play submission is included.
+The Android 14 emulator ran the expanded preview, opened Moon Palace and cleared debris from the night globe. An early 0.1 prototype hit an unresponsive-app warning during emulator startup. Cold starts remain slow on the emulator. Before publishing, profile cold start, audio, sustained swiping, frame times and memory on older physical phones. Verify the store listing, rights, privacy and audience settings, then sign and test the distribution bundle. No Play submission is included.

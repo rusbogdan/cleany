@@ -123,3 +123,64 @@ section button{border:2px solid #67351e;border-radius:1em;box-shadow:0 4px #8946
 @media(pointer:coarse){
  #held,.tool img,.round svg,#meter svg{filter:none}
 }
+#title span{max-width:11.2em;line-height:1;text-align:center}
+#bench{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 47%,#fff8cd9c,#64342185 63%,#43192da8)}
+.work #room{transform:scale(1.035)}
+#bench:before{content:'';position:absolute;bottom:-6%;width:112%;left:-6%;height:39%;background:repeating-linear-gradient(0deg,#4c220b33 0,transparent 3px,transparent 3.2em,#49231c55 3.4em),linear-gradient(110deg,#98552d,#ffb45c 39%,#ac5b2b);border-radius:50% 50% 0 0/19% 19% 0 0;box-shadow:0 -4px #ffda84,0 -7px #78311b,inset 0 14px 20px #ffc261}
+#plinth{position:absolute;left:25%;width:54%;height:17%;top:63%;border-radius:50%;background:radial-gradient(ellipse,#572840,#a33153 64%,#f58463 66%);box-shadow:0 0 0 .32em #ffdf73,0 .6em 0 .32em #af5824,0 1em 0 .38em #71351a,0 1.6em 1em #5026199e}
+.enchanted #plinth{background:radial-gradient(ellipse,#154a62,#008985 64%,#8be2bc 66%)}
+#plinth:before{content:'';position:absolute;inset:7% 3%;border:2px solid #ffdc72;border-radius:inherit}
+#object{position:absolute;left:32.03125%;top:16.40625%;width:39.84375%;height:59.765625%;filter:drop-shadow(.14em .75em .4em #441a2859)}
+#friend{position:absolute;left:1.6%;bottom:17.2%;width:24%;height:36%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 .56em .32em #49181080)}
+.work #friend{width:26%;height:39%;bottom:23%;left:3.3%}
+#shadow{position:absolute;left:2%;bottom:15%;width:23%;height:5%;background:radial-gradient(ellipse,#3511249c,transparent 71%);pointer-events:none}
+.work #shadow{left:3.3%;bottom:20.5%;width:26%}
+#task:not([data-tool=""]):before{content:attr(data-tool);position:absolute;bottom:calc(100% - .25em);left:1em;font-size:clamp(11px,1.18em,22px);background:#643420;border:2px solid #efae4e;color:#ffe8a6;border-radius:1em;padding:.2em .8em;white-space:nowrap}
+#task{position:relative}
+.library section{width:min(97vw,1000px);padding:1em 1.4em 1.4em;max-height:95%;font-size:clamp(15px,min(2vw,3.8vh),22px);overscroll-behavior:contain}
+.library small{font-size:.64em}
+.library h2{margin-bottom:.28em}
+.bookbar,.arrows,.starter,.worldgrid{display:flex;align-items:center;gap:.7em}
+.bookbar{justify-content:space-between;margin-bottom:.85em}
+.bookbar .stars{font-size:.9em;color:#975019}
+.bookbar .stars:only-child{position:absolute;left:1.6em;top:2.1em}
+.arrows button{padding:0;width:44px;font-size:1.5em}
+.starter{margin:0 0 .85em}
+.starter .card{display:grid;grid-template-columns:30% auto;flex:1;column-gap:.7em;padding:.35em;text-align:left;justify-content:stretch;min-width:0}
+.starter .card img{grid-row:span 2}
+.starter .card span{color:#99522e}
+.worldgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em .65em;align-items:stretch}
+.worldgrid.jobs{grid-template-columns:repeat(5,1fr)}
+.worldgrid button{padding:.32em .32em .6em;flex-direction:column;justify-content:space-between;gap:.34em;min-width:0;font-size:.95em}
+.worldgrid img{width:100%;height:clamp(57px,12vh,137px);object-fit:cover;border-radius:.72em}
+.worldgrid .object img{object-fit:contain;background:radial-gradient(ellipse,#fffadf,#ffe195);padding:.25em}
+.worldgrid span{position:absolute;top:.7em;right:.7em;color:#ffec96;background:#47251ce8;border-radius:1em;padding:.25em .6em;font-size:.72em}
+.worldgrid.jobs img{height:clamp(95px,19vh,200px)}
+.worldgrid.jobs span{position:static;color:#8f4b24;background:none;padding:0}
+.library button:hover{border-color:#cf7429}
+@media(max-aspect-ratio:11/10){
+ #task{position:absolute}
+ .worldgrid,.worldgrid.jobs{grid-template-columns:repeat(3,1fr)}
+ .worldgrid.jobs img{height:14vh}
+}
+@media(max-width:600px){
+ .library section{padding:1em .72em 1.4em}
+ .library h2{font-size:1.35em}
+ .bookbar .stars:only-child{position:static;margin:auto}
+ .bookbar{gap:.4em;font-size:.82em}
+ .worldgrid,.worldgrid.jobs{grid-template-columns:repeat(2,1fr)}
+ .arrows{gap:.3em}
+ .starter{display:grid;grid-template-columns:1fr 1fr}
+ .starter .card{display:flex;align-self:stretch;text-align:center}
+ .starter .card img{height:12vh;object-fit:cover}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .library section{padding:.55em 1em 1em}
+ .library h2{font-size:1.25em}
+ .starter .card img{max-height:14vh}
+ .worldgrid button{font-size:.88em}
+ .bookbar{margin-bottom:.45em}
+ .worldgrid.jobs img{height:15.5vh}
+ .library .worldgrid.jobs{row-gap:.64em}
+ .library .worldgrid.jobs .job{gap:.15em}
+}

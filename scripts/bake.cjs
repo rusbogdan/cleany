@@ -6,6 +6,8 @@ const fs=require('node:fs');
   try{
     const page=await browser.newPage();
     await page.addScriptTag({path:'art/paint.js'});
+    await page.addScriptTag({path:'art/wear.js'});
+    await page.addScriptTag({path:'art/debris.js'});
     const {grids,sprites,png}=await page.evaluate(()=>{
       const sheets=[];
       const sprites={};
@@ -13,8 +15,8 @@ const fs=require('node:fs');
         const info=sprites[name]={};
         sheets.push({info,el:Art.sprite(name)});
       }
-      const grids=Art.layouts.map((room,r)=>room.map((_,i)=>{
-      const {width:w,height:h,c,x:cx,y:cy,type,tool}=Art.draw(document.createElement('canvas'),r,i);
+      const grids=[...Art.layouts,Array(12).fill(0),Array(12).fill(0)].map((room,r)=>room.map((_,i)=>{
+      const {width:w,height:h,c,x:cx,y:cy,type,tool}=r===3?debris(i):r===2?wear(i%6,i>=6):Art.draw(document.createElement('canvas'),r,i);
       const data=c.getImageData(0,0,w,h).data;
       const bytes=new Uint8Array(Math.ceil(w*h/144/8));
       let n=0;

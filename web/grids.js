@@ -31,8 +31,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAAADwAfsH7L/A/8L/D/8//P/w/wP8AAAAAAAA",
-      "u": 1038,
-      "v": 526
+      "u": 318,
+      "v": 882
     },
     {
       "x": 573,
@@ -42,8 +42,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAwAGOP5D/gf4P/H/g/4P/P/z/4f8P/F8AAAAAAA==",
-      "u": 2,
-      "v": 710
+      "u": 538,
+      "v": 882
     },
     {
       "x": 1071,
@@ -53,8 +53,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAABsAf4BfwD/gf/D/8P/w/8B8AAAAA",
-      "u": 210,
-      "v": 870
+      "u": 662,
+      "v": 1054
     },
     {
       "x": 240,
@@ -75,8 +75,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAAAAAeAD2A8D/A/8f+P/B/z/8/8P/P7A/AAAAAAAA",
-      "u": 234,
-      "v": 710
+      "u": 770,
+      "v": 882
     },
     {
       "x": 69,
@@ -86,8 +86,8 @@ const grids = [
       "type": "mud",
       "tool": 1,
       "mask": "AAAAACAAAP8B8P8P8P8//P8//P9//P8//P8/4P8HAF8HAAAAAAAA",
-      "u": 478,
-      "v": 710
+      "u": 1014,
+      "v": 882
     },
     {
       "x": 1120,
@@ -108,8 +108,8 @@ const grids = [
       "type": "mud",
       "tool": 1,
       "mask": "AAAABgD+Af4//P/w/8P/D/8/+H+AfwAgAAAA",
-      "u": 406,
-      "v": 870
+      "u": 858,
+      "v": 1054
     },
     {
       "x": 416,
@@ -119,8 +119,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAAwAP4gT/4A/6AH/ABAAAA",
-      "u": 626,
-      "v": 870
+      "u": 1078,
+      "v": 1054
     },
     {
       "x": 537,
@@ -130,8 +130,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAA4IAf+IM3+IMP4AAAAAA=",
-      "u": 786,
-      "v": 870
+      "u": 1238,
+      "v": 1054
     },
     {
       "x": 631,
@@ -141,8 +141,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAE+IEfuIE/+AMPQAAA",
-      "u": 942,
-      "v": 1030
+      "u": 1102,
+      "v": 1622
     },
     {
       "x": 790,
@@ -152,8 +152,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAA8IAf/MMf+AEfcAAAAAA=",
-      "u": 934,
-      "v": 870
+      "u": 2,
+      "v": 1214
     },
     {
       "x": 910,
@@ -163,8 +163,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAA+IEfuIM/+AEPQAAA",
-      "u": 1090,
-      "v": 1030
+      "u": 1250,
+      "v": 1622
     },
     {
       "x": 550,
@@ -220,8 +220,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAwAGOP5D/Af4P/H/g/4P/P/z/4f8P+E8AAAAAAA==",
-      "u": 770,
-      "v": 710
+      "u": 2,
+      "v": 1054
     },
     {
       "x": 260,
@@ -231,8 +231,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAADsAf4AfwD/gf/D/8P/gfAAAAAA==",
-      "u": 1082,
-      "v": 870
+      "u": 150,
+      "v": 1214
     },
     {
       "x": 1113,
@@ -242,8 +242,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAIEDxA+Uf+B/A/8D/D/8//P/w/wf8AAAAAAAA",
-      "u": 1002,
-      "v": 710
+      "u": 234,
+      "v": 1054
     },
     {
       "x": 339,
@@ -253,8 +253,8 @@ const grids = [
       "type": "dust",
       "tool": 0,
       "mask": "AAAAGIB4AH8A/gf+B/8f/j/8f/j/wD8AAAAAAA==",
-      "u": 2,
-      "v": 870
+      "u": 454,
+      "v": 1054
     },
     {
       "x": 862,
@@ -286,8 +286,8 @@ const grids = [
       "type": "mud",
       "tool": 1,
       "mask": "AAAAgAAA/A/w/z/8/w///8P//+D/H+D/AQAGAAAAAA==",
-      "u": 2,
-      "v": 1030
+      "u": 346,
+      "v": 1214
     },
     {
       "x": 604,
@@ -297,8 +297,8 @@ const grids = [
       "type": "mud",
       "tool": 1,
       "mask": "AAAAAAAAAID/PwD//x/8///D//8f+P//Af7/F8D+NwAMIAAAAAAA",
-      "u": 270,
-      "v": 1030
+      "u": 614,
+      "v": 1214
     },
     {
       "x": 482,
@@ -308,8 +308,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAgAH/AH7gD/4F/gAdgAAAA",
-      "u": 1238,
-      "v": 1030
+      "u": 2,
+      "v": 1758
     },
     {
       "x": 626,
@@ -319,8 +319,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAAwAf8gT/gD/7BD+ABAAAA",
-      "u": 610,
-      "v": 1030
+      "u": 954,
+      "v": 1214
     },
     {
       "x": 781,
@@ -330,8 +330,8 @@ const grids = [
       "type": "paw",
       "tool": 1,
       "mask": "AAAM4Af8gX/wD/6AD4AAAAA=",
-      "u": 2,
-      "v": 1166
+      "u": 174,
+      "v": 1758
     },
     {
       "x": 27,
@@ -352,8 +352,8 @@ const grids = [
       "type": "rust",
       "tool": 3,
       "mask": "AACAPwD/D/j/wP8f/P8A/wdADgAAAA==",
-      "u": 162,
-      "v": 1166
+      "u": 334,
+      "v": 1758
     },
     {
       "x": 1278,
@@ -374,8 +374,8 @@ const grids = [
       "type": "rust",
       "tool": 3,
       "mask": "AAAUgD/gP/wP/8f/8D/4BwAAAAA=",
-      "u": 770,
-      "v": 1030
+      "u": 1114,
+      "v": 1214
     },
     {
       "x": 1291,
@@ -385,8 +385,8 @@ const grids = [
       "type": "rust",
       "tool": 3,
       "mask": "AAAAwD/wP/wP/AMQAAA=",
-      "u": 394,
-      "v": 1166
+      "u": 566,
+      "v": 1758
     },
     {
       "x": 1273,
@@ -396,9 +396,277 @@ const grids = [
       "type": "rust",
       "tool": 3,
       "mask": "AAAAwD/wP/wP/gMIAAA=",
-      "u": 566,
-      "v": 1166
+      "u": 738,
+      "v": 1758
+    }
+  ],
+  [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "tarnish",
+      "tool": 3,
+      "mask": "AADAMsD/8P/n/+//n/9//D/4PwAzAAAA",
+      "u": 2,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "tear",
+      "tool": 3,
+      "mask": "AAAAAAAAAOCO/4//j/8P+xvAJAAAAAAA",
+      "u": 210,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "worn",
+      "tool": 3,
+      "mask": "AADAMsD/8P/n/+//n/9//D/4PwAzAAAA",
+      "u": 418,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "crack",
+      "tool": 3,
+      "mask": "AADAwRnDcYaBnwHvh8c/h+HAA+APwBAA",
+      "u": 626,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "dent",
+      "tool": 3,
+      "mask": "AAAAAOBx4OfA38H/B78Pfh8APgAAAAAA",
+      "u": 834,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 132,
+      "type": "haze",
+      "tool": 3,
+      "mask": "AADAn/n/8f/n/8//n/8////4f8AfwAAA",
+      "u": 1042,
+      "v": 1350
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "tarnish",
+      "tool": 3,
+      "mask": "AAAAAAQAAPjzAPf/B/z///H//+P//4/////4///D//8B//8BHP8DABgAAAAAAA==",
+      "u": 1038,
+      "v": 526
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "tear",
+      "tool": 3,
+      "mask": "AAAAAAAAAAAAAACAQACA54Gm/wf+/wf+/w/8/xww/nMA4AkDACEIAAAAAAAAAA==",
+      "u": 2,
+      "v": 710
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "worn",
+      "tool": 3,
+      "mask": "AAAAAAQAAPjzAPf/B/z///H//+P//4/////4//+D//8B//8BHP8DABgAAAAAAA==",
+      "u": 318,
+      "v": 710
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "crack",
+      "tool": 3,
+      "mask": "AAAAAB4AY/AAjwMDDzwMHMB/MAD+8wE8/B9+4PF5gAEPgAcAwD8AgOcBAAcAAA==",
+      "u": 634,
+      "v": 710
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "dent",
+      "tool": 3,
+      "mask": "AAAAAAAAAAAAAPzhA/iPD/B/PsD/8QD/9w/43z/AP/8ACPwDAMADAAAAAAAAAA==",
+      "u": 950,
+      "v": 710
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 168,
+      "type": "haze",
+      "tool": 3,
+      "mask": "AAAAAO4BY/z/j///H/z///j//+f//5///3/+///5//+H//8H8P8DgP8BAAIAAA==",
+      "u": 2,
+      "v": 882
+    }
+  ],
+  [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "EAD/w//H//X/9//wf/x//j/kA1AA",
+      "u": 2,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "AAAABP+H/+f/8//4f/x//B9gAAAA",
+      "u": 186,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "AAAYjv/P/+f/4f/5//x//B8wAAAA",
+      "u": 370,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "AAAcEL4P/+f78//5//x//h9gDAAA",
+      "u": 554,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "AABBjr/P//f/8f/wf/x//D9sAAAA",
+      "u": 738,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 132,
+      "type": "litter",
+      "tool": 0,
+      "mask": "AAD5x//H/8P/4//5//x//D8gAAAA",
+      "u": 922,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "AAAAHAH/B/4f/v/5//f/H/4fMLDhwAEDAw==",
+      "u": 1106,
+      "v": 1486
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "AAAIXmD/A/8//v/5/+f/n/4feDTA1QATAA==",
+      "u": 2,
+      "v": 1622
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "ACAAnAH/A/4//v/5/+f/v/5f9jjA4AQDAA==",
+      "u": 222,
+      "v": 1622
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "AAAAHAH/A/4f/v/5/+f/n/5/sjfA0wADAA==",
+      "u": 442,
+      "v": 1622
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "CAAwHED/C/8//v/9//f/H/4fMzjMwAADAA==",
+      "u": 662,
+      "v": 1622
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 216,
+      "height": 132,
+      "type": "spill",
+      "tool": 1,
+      "mask": "AIAYXGb/E/4f/v/5/+f/H/8fMDTA0AADAA==",
+      "u": 882,
+      "v": 1622
     }
   ]
 ];
-const icons = {"star":{"u":738,"v":1166},"glint":{"u":806,"v":1166},"foam":{"u":874,"v":1166},"bubble":{"u":942,"v":1166},"fluff":{"u":1010,"v":1166},"leaf":{"u":1078,"v":1166},"paint":{"u":1146,"v":1166},"rust":{"u":1214,"v":1166},"mud":{"u":1282,"v":1166},"spell":{"u":2,"v":1290}};
+const icons = {"star":{"u":910,"v":1758},"glint":{"u":978,"v":1758},"foam":{"u":1046,"v":1758},"bubble":{"u":1114,"v":1758},"fluff":{"u":1182,"v":1758},"leaf":{"u":1250,"v":1758},"paint":{"u":1318,"v":1758},"rust":{"u":2,"v":1882},"mud":{"u":70,"v":1882},"spell":{"u":138,"v":1882}};

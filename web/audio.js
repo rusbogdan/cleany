@@ -73,32 +73,50 @@ const AudioGarden = (() => {
     fx.gain.setTargetAtTime(+sounds,a.currentTime,.015);
     if(!enabled){clearInterval(clock);clock=0}
   }
-  function touch(tool,strength){
+  // Tool profiles use real-time noise envelopes, resonances and brief pitched
+  // transients. Frequency, sweep, duration and articulation vary by implement.
+  const profiles={
+    sweep:[.22,.08,.51,.89],wind:[.34,.14,1.8,.66],mist:[.29,.13,.31,.64],
+    drop:[.16,.16,2.1,2],rub:[.15,.068,.62,1.52],scrape:[.2,.087,1.84,3.8],
+    strike:[.13,.185,.27,2.7],bell:[.24,.17,1.43,2],hum:[.29,.105,1.17,3.1],pluck:[.13,.122,1.43,2]
+  };
+  function touch(id,strength){
     if(!a||!sounds)return;
-    const t=a.currentTime;
-    if(t-last<[.085,.14,.075,.09][tool])return;
-    last=t;
+    const {voice,hz}=Book.tools[id];
+    const [dur,gap,end,q]=profiles[voice],t=a.currentTime;
+    if(t-last<gap&&previous===id)return;
+    last=t;previous=id;
+    const length=dur*(.92+id%5*.035),r=Math.random(),f=hz*(.93+r*.13);
     const src=a.createBufferSource(),filter=a.createBiquadFilter(),v=a.createGain();
-    const length=[.22,.31,.16,.19][tool],r=Math.random();
-    src.buffer=noise;filter.type='bandpass';filter.Q.value=tool===3?3:.8;
-    const f=[740,4400,1350,world?2350:880][tool]*(.74+r*.55);
+    src.buffer=noise;filter.type='bandpass';filter.Q.value=q;
     filter.frequency.setValueAtTime(f,t);
-    filter.frequency.exponentialRampToValueAtTime(f*(tool===3?1.7:.44),t+length);
+    filter.frequency.exponentialRampToValueAtTime(f*end,t+length);
+    const power=(.014+.037*strength)*(voice==='mist'?.7:1);
     v.gain.setValueAtTime(0,t);
-    v.gain.linearRampToValueAtTime((.029+.033*strength),t+length*.22);
+    v.gain.linearRampToValueAtTime(power,t+length*(voice==='strike'?.028:.19));
+    if(voice==='rub'||voice==='scrape'){
+      v.gain.linearRampToValueAtTime(power*.27,t+length*.33);
+      v.gain.linearRampToValueAtTime(power*.73,t+length*.5);
+    }
     v.gain.exponentialRampToValueAtTime(.0001,t+length);
     src.connect(filter);filter.connect(v);v.connect(fx);
-    src.start(t,r*.08);src.stop(t+length);
-    if(tool===1||tool===2){
+    src.start(t,r*.045);src.stop(t+length);
+    const note=69+12*Math.log2(hz/440),vel=.003+strength*.009;
+    if(voice==='strike'||voice==='bell'||voice==='pluck'){
+      const ring=voice==='bell'?.76:voice==='strike'?.27:.49;
+      tone(fx,note,t,ring,vel,voice==='pluck'?'triangle':'sine',.006);
+      tone(fx,note+(voice==='strike'?15:12),t+.009,ring*.54,vel*.36);
+    }else if(voice==='hum'){
+      tone(fx,note-12,t,.27,vel*.82,'triangle',.046);
+      if(!lean)tone(fx,note+.18,t,.18,vel*.34);
+    }else if(voice==='drop'||voice==='mist'||[2,6,19,38].includes(id)){
       const pop=a.createOscillator(),g=a.createGain();
-      pop.frequency.setValueAtTime(450+r*350,t);
-      pop.frequency.exponentialRampToValueAtTime(1280,t+.06);
-      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.013,t+.01);
-      g.gain.exponentialRampToValueAtTime(.0001,t+.067);
-      pop.connect(g);g.connect(fx);pop.start(t);pop.stop(t+.075);
-    }
-    if(tool===3&&!world&&t-previous>.16){
-      previous=t;tone(fx,[72,76,79,81,84][Math.floor(r*5)],t,.6,.012);
+      const onset=t+(id%4)*.009;
+      pop.frequency.setValueAtTime(220+hz*.24+r*62,onset);
+      pop.frequency.exponentialRampToValueAtTime(680+hz*.31,onset+.065);
+      g.gain.setValueAtTime(.0001,onset);g.gain.linearRampToValueAtTime(vel,onset+.01);
+      g.gain.exponentialRampToValueAtTime(.0001,onset+.087);
+      pop.connect(g);g.connect(fx);pop.start(onset);pop.stop(onset+.09);
     }
   }
   function chime(win=false){
