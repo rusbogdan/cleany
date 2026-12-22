@@ -83,9 +83,12 @@ Only the publisher can confirm Developer Program membership, agreements and lega
 
 ```sh
 export DEVELOPMENT_TEAM="TEAM_ID_FROM_APPLE"
-python3 scripts/publish.py archive
-open out/cleany-0.2.2-4.xcarchive
+python3 scripts/publish.py archive && open out/cleany-0.2.2-4.xcarchive
 ```
+
+**If any build, verification or export step fails, stop.** An archive folder alone proves nothing about validity. Do not upload it or continue in Organizer. Keep the log, archive, any partial export and matching `out/mobile` together in the original checkout. Compare the reported file under `Products/Applications/Cleany.app/mobile/` inside the archive with the same relative path under `out/mobile/`. Correct the cause, then use a fresh checkout of the reviewed revision with an empty output directory. Repeat dependency setup, simulator verification and the archive command there. The script refuses existing archive and export paths before restaging. Proceed only after a successful exit and a printed IPA hash.
+
+Run `python3 -m unittest discover -s tests -p test_ios_bundle.py` on any platform to exercise the verifier with temporary app folders. This does not run Xcode.
 
 The Release archive is checked with codesign and its bundled assets are compared against staging. Local export writes `out/cleany-0.2.2-4-export/` and prints the IPA hash. Preserve the archive and symbols. If export fails, inspect the archive and provisioning in Organizer. Review the privacy report and entitlements there, then use **Validate App**. Local verification cannot establish App Store acceptance. With separate approval choose Distribute App → App Store Connect, keep the tested number, complete export compliance, wait for processing, invite internal TestFlight users and test the exact build. External beta testing may require review.
 

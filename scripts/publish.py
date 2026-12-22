@@ -153,10 +153,28 @@ def sign(args):
     print(digest(target), target)
 
 
+def verify_ios_app(built, archive):
+    info = plistlib.loads((built/"Info.plist").read_bytes())
+    require(info["CFBundleIdentifier"] == app + ("" if archive else ".preview") and
+            info["CFBundleShortVersionString"] == version and info["CFBundleVersion"] == code, "Built identity")
+    require((built/"PrivacyInfo.xcprivacy").is_file(), "Privacy manifest absent")
+    require((mobile / "index.html").is_file(), "Staged game absent")
+    for f in mobile.rglob("*"):
+        if f.is_file():
+            packaged = built / "mobile" / f.relative_to(mobile)
+            require(packaged.is_file(), f"Missing bundled asset: {packaged}")
+            require(digest(f) == digest(packaged), f"Bundled asset differs: {packaged}")
+
+
 def ios(archive):
     require(sys.platform == "darwin", "Requires macOS and Xcode 26+")
     for command in [["xcodebuild", "-version"], ["xcrun", "--sdk", "iphoneos", "--show-sdk-version"]]:
         require(int(re.search(rb"\d+", run(*command, capture=True))[0]) >= 26, "Upgrade Xcode and SDK")
+    if archive:
+        path = out / (label+".xcarchive")
+        require(not path.exists(), "Preserve the existing archive first")
+        exported = out / (label+"-export")
+        require(not exported.exists(), "Preserve previous exports first")
     stage()
     for file in ["ios/Info.plist", "ios/PrivacyInfo.xcprivacy", *Path("ios").glob("*.lproj/*.strings")]:
         run("plutil", "-lint", file)
@@ -164,8 +182,6 @@ def ios(archive):
     if archive:
         team = os.environ["DEVELOPMENT_TEAM"]
         require(re.fullmatch("[A-Z0-9]{10}", team), "Select publisher team")
-        path = out / (label+".xcarchive")
-        require(not path.exists(), "Preserve the existing archive first")
         run(*cmd, "-configuration", "Release", "-destination", "generic/platform=iOS", "-archivePath", path,
             "DEVELOPMENT_TEAM="+team, "archive")
         built = path/"Products/Applications"/(name+".app")
@@ -174,21 +190,13 @@ def ios(archive):
         run(*cmd, "-configuration", "Debug", "-destination", "generic/platform=iOS Simulator",
             "CODE_SIGNING_ALLOWED=NO", "build")
         built = out/"DerivedData/Build/Products/Debug-iphonesimulator"/(name+".app")
-    info = plistlib.loads((built/"Info.plist").read_bytes())
-    require(info["CFBundleIdentifier"] == app + ("" if archive else ".preview") and
-            info["CFBundleShortVersionString"] == version and info["CFBundleVersion"] == code, "Built identity")
-    require((built/"PrivacyInfo.xcprivacy").is_file(), "Privacy manifest absent")
-    for f in mobile.rglob("*"):
-        if f.is_file():
-            require(digest(f) == digest(built/f), str(f))
+    verify_ios_app(built, archive)
     print(built)
     if archive:
         # Export locally. Only the operator can choose to send it through Organizer.
         options = out / "ExportOptions.plist"
         options.write_bytes(plistlib.dumps({"method": "app-store-connect", "destination": "export",
             "teamID": team, "signingStyle": "automatic", "manageAppVersionAndBuildNumber": False}))
-        exported = out / (label+"-export")
-        require(not exported.exists(), "Preserve previous exports first")
         run("xcodebuild", "-exportArchive", "-archivePath", path, "-exportOptionsPlist", options,
             "-exportPath", exported)
         ipa, = exported.glob("*.ipa")
