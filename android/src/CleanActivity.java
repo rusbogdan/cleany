@@ -1,6 +1,12 @@
 package com.rusbogdan.cleany;
 
 import android.app.Activity;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import java.io.InputStream;
+import java.io.SequenceInputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONArray;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -29,6 +35,46 @@ import java.util.regex.Pattern;
 public final class CleanActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private WebView web;
+    // Read the system list, before Android promotes an app resource match.
+    // WebView's navigator.languages can be reduced or stale after a change.
+    @SuppressWarnings("deprecation")
+    private String[] systemLocales() {
+        Configuration config = Resources.getSystem().getConfiguration();
+        String tags;
+        if (Build.VERSION.SDK_INT >= 33) {
+            tags = getSystemService(android.app.LocaleManager.class).getSystemLocales().toLanguageTags();
+        } else if (Build.VERSION.SDK_INT >= 24) {
+            tags = config.getLocales().toLanguageTags();
+        } else {
+            tags = config.locale.toLanguageTag();
+        }
+        return tags.split(",");
+    }
+
+    private String localeScript() {
+        JSONArray locales = new JSONArray();
+        for (String tag : systemLocales()) locales.put(tag);
+        return "window.cleanyAndroidLocales=" + locales + ";";
+    }
+
+    private void refreshLanguage() {
+        if (web != null) web.evaluateJavascript(localeScript() +
+                "if(window.Language) Language.refresh();", null);
+    }
+
+    @Override public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        refreshLanguage();
+    }
+
+    private InputStream asset(String path) throws IOException {
+        InputStream file = getAssets().open("web" + path);
+        if (!"/locale.js".equals(path)) return file;
+        // Supply preferences synchronously before first paint, without exposing a Java bridge.
+        byte[] prefix = localeScript().getBytes(StandardCharsets.UTF_8);
+        return new SequenceInputStream(new ByteArrayInputStream(prefix), file);
+    }
+
     private static boolean appUrl(Uri uri) {
         return "https".equals(uri.getScheme()) && ASSET_HOST.equals(uri.getHost())
                 && (uri.getPort() == -1 || uri.getPort() == 443) && uri.getUserInfo() == null;
@@ -69,7 +115,7 @@ public final class CleanActivity extends Activity {
                     String encoding = mime.startsWith("text/") || "application/javascript".equals(mime) ? "UTF-8" : null;
                     return new WebResourceResponse(mime, encoding, 200, "OK",
                             Collections.singletonMap("X-Content-Type-Options", "nosniff"),
-                            getAssets().open("web" + path));
+                            asset(path));
                 } catch (IOException ignored) { return missing(); }
             }
         });
@@ -101,10 +147,7 @@ public final class CleanActivity extends Activity {
         Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(settings.getUserAgentString());
         if (engine.find() && Integer.parseInt(engine.group(1)) < 88) {
             web.loadDataWithBaseURL("https://" + ASSET_HOST + "/",
-                    "<!doctype html><meta name='viewport' content='width=device-width, initial-scale=1'>"
-                    + "<body style='font:1.2em sans-serif;background:#e2f6ff;padding:1.5em'>"
-                    + "<h1>Cleany</h1><p>Update Android System WebView, then reopen Cleany.</p>"
-                    + "<p>Actualizează Android System WebView, apoi redeschide Cleany.</p></body>",
+                    NativeLanguage.updatePage(NativeLanguage.romanian(systemLocales())),
                     "text/html", "UTF-8", null);
         } else web.loadUrl("https://" + ASSET_HOST + "/index.html");
     }
@@ -147,7 +190,7 @@ public final class CleanActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (web != null) web.onResume();
+        if (web != null) { web.onResume(); refreshLanguage(); }
     }
 
     @Override protected void onDestroy() {

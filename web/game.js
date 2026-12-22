@@ -11,6 +11,10 @@
     ['Smooth out dents','Îndreaptă tabla'],['Polish the glass','Lustruiește sticla']
   ];
   const words={
+    system:['System','Sistem'],unsaved:['Language applies for this session only.','Limba se aplică doar în această sesiune.'],
+    privacy:['Privacy','Confidențialitate'],
+    policy:['Cleany keeps progress, sound and language settings on this device. It collects and shares no personal data. No ads, accounts or analytics. Uninstall to remove local saves. A parent or guardian can contact TIMEL.ES SRL at office@timel.es.',
+      'Cleany păstrează progresul, setările de sunet și limba pe acest dispozitiv. Nu colectează și nu distribuie date personale. Fără reclame, conturi sau analiză de utilizare. Dezinstalează jocul pentru a șterge salvările locale. Un părinte sau tutore poate contacta TIMEL.ES SRL la office@timel.es.'],
     rooms:['Explore Alidomia','Descoperă Alidomia'],settings:['Settings','Setări'],
     all:['All worlds','Toate lumile'],repair:['Restore','Repară'],
     clear:['Clear debris','Adună resturile'],wash:['Lather the dirt','Fă spumă'],scrub:['Clear the foam','Șterge spuma'],
@@ -39,8 +43,15 @@
     tool4:['Hand broom','Măturică'],tool5:['Soap spray','Pulverizator'],tool6:['Sponge','Burete'],tool7:['Scraper','Racletă']
   };
   const key='cleany-v1';
-  let data={room:0,lang:navigator.language.startsWith('ro')?1:0,sound:true,music:true,saves:[null,null]};
+  let data={room:0,lang:0,sound:true,music:true,saves:[null,null]};
   try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch(e){}
+  // Earlier saves mixed device defaults and explicit choices in one numeric field.
+  // Keep their progress, resolve the preference separately on every launch.
+  let preference,stored;
+  Language.onchange=(lang,mode,saved)=>{
+    data.lang=Number(lang==='ro'); preference=mode; stored=saved;
+  };
+  Language.refresh();
   const tr=k=>words[k][data.lang];
   const img=i=>'art/'+i+'.webp';
   let room=data.room,job=scenes[room],tool=0,patches=[],total,left,percent=0,pointer=null,prev,mode=null;
@@ -472,11 +483,20 @@
     }else if(which==='settings'){
       for(const k of ['music','sound','language']){
         const row=add('div','row');add('span','',row).textContent=tr(k);
-        if(k==='language')button(row,data.lang?'Română':'English',()=>{data.lang=1-data.lang;labels();save();show(which)});
+        if(k==='language'){
+          const value=preference==='system'?tr('system'):data.lang?'Română':'English';
+          button(row,value,()=>Language.select(preference==='system'?(data.lang?'en':'ro'):
+            data.lang===Number(Language.system()==='ro')?'system':Language.system()));
+          if(!stored)add('p').textContent=tr('unsaved');
+        }
         else button(row,tr(data[k]?'on':'off'),()=>toggle(k),data[k]?'on':'');
       }
       add('p').textContent=tr('help');
       button(add('div','pair'),tr('restart'),()=>show('confirm'));
+      button(add('div','pair'),tr('privacy'),()=>show('privacy'));
+    }else if(which==='privacy'){
+      add('p').textContent=tr('policy');
+      button(add('div','pair'),tr('settings'),()=>show('settings'));
     }else if(which==='confirm'){
       add('p').textContent=tr('details');
       const pair=add('div','pair');
@@ -501,5 +521,13 @@
     if(e.key==='Escape')window.cleanyBack();
     if(!mode&&/^[1-4]$/.test(e.key))select(+e.key-1,true);
   });
+  const applyLanguage=Language.onchange;
+  Language.onchange=(...args)=>{
+    applyLanguage(...args);
+    if(!loading && $('title').firstChild){
+      labels();
+      if(mode)show(mode);
+    }
+  };
   load(room);
 })();

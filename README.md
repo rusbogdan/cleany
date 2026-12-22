@@ -1,5 +1,7 @@
 # Cleany · Alidomia
 
+[Current store candidate and publisher checklist](publication.md). The public downloads below are earlier builds.
+
 ## Download 0.2.1
 
 - [Cleany Preview for Android](https://github.com/rusbogdan/cleany/raw/refs/heads/main/downloads/cleany-v0.2.1-debug.apk) (15 MiB). This test APK runs offline.
@@ -65,7 +67,7 @@ python android/build.py
 ```
 
 - `out/cleany-preview.apk` installs as `com.rusbogdan.cleany.preview` with a local test signature. Keep the ignored test key to update this preview.
-- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 3. Validate the package name and version before signing with the publisher’s upload key.
+- `out/cleany-play-unsigned.aab` uses `com.rusbogdan.cleany` and version code 4. Validate the package name and version before signing with the publisher’s upload key.
 
 The shell targets API 36 with an API 21 install floor and requires a Chromium-based WebView 88 or newer. It requests landscape and allows either landscape direction. Browser layouts support portrait as well. There are no requested Android permissions, network services, accounts, ads, analytics or in-app purchases. The game stores room progress, sound settings and language in local storage.
 

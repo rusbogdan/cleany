@@ -95,4 +95,4 @@ async function play(engine,small){
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 }
-(async()=>{await play(chromium,false);await play(webkit,true)})().catch(err=>{console.error(err);process.exitCode=1});
+(async()=>{await play(chromium,false);if(process.env.CHROMIUM_ONLY!=='1')await play(webkit,true)})().catch(err=>{console.error(err);process.exitCode=1});

@@ -78,6 +78,13 @@ def build(stage, preview):
     candidate = stage / "cleany-play-unsigned.aab"
     run("java", "-jar", BUNDLE, "build-bundle", f"--modules={base}", f"--output={candidate}")
     run("java", "-jar", BUNDLE, "validate", f"--bundle={candidate}")
+    # Inspect the built manifest before handing either variant to a tester.
+    import xml.etree.ElementTree as ET
+    dump = subprocess.check_output(["java", "-jar", BUNDLE, "dump", "manifest", f"--bundle={candidate}"])
+    built = ET.fromstring(dump)
+    if built.get("package") != ET.fromstring(xml).get("package") or any(
+            child.tag.startswith("uses-permission") for child in built):
+        raise ValueError("Unexpected Android identity or permission")
     if preview:
         candidate = preview_apk(stage, candidate)
     target = OUT / candidate.name

@@ -1,0 +1,80 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+/* Begin PBXBuildFile section */
+  AA0000000000000000000020 /* Cleany.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* Cleany.swift */; };
+  AA0000000000000000000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* Assets.xcassets */; };
+  AA0000000000000000000022 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* PrivacyInfo.xcprivacy */; };
+  AA0000000000000000000023 /* mobile in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* mobile */; };
+  AA0000000000000000000024 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* InfoPlist.strings */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+  AA0000000000000000000010 /* Cleany.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cleany.swift; sourceTree = "<group>"; };
+  AA0000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+  AA0000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  AA0000000000000000000013 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+  AA0000000000000000000014 /* mobile */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "../out/mobile"; sourceTree = "<group>"; };
+  AA0000000000000000000016 /* Cleany.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cleany.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AA0000000000000000000017 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+  AA0000000000000000000018 /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+  AA0000000000000000000031 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+  AA0000000000000000000003 /* Main */ = {isa = PBXGroup; children = (AA0000000000000000000010 /* Cleany.swift */,AA0000000000000000000011 /* Assets.xcassets */,AA0000000000000000000012 /* Info.plist */,AA0000000000000000000013 /* PrivacyInfo.xcprivacy */,AA0000000000000000000014 /* mobile */,AA0000000000000000000015 /* InfoPlist.strings */,AA0000000000000000000004 /* Products */,); sourceTree = "<group>"; };
+  AA0000000000000000000004 /* Products */ = {isa = PBXGroup; children = (AA0000000000000000000016 /* Cleany.app */,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+  AA0000000000000000000005 /* Cleany */ = {isa = PBXNativeTarget; buildConfigurationList = AA0000000000000000000008 /* Target configurations */; buildPhases = (AA0000000000000000000030 /* Sources */,AA0000000000000000000031 /* Frameworks */,AA0000000000000000000032 /* Resources */,); buildRules = (); dependencies = (); name = Cleany; productName = Cleany; productReference = AA0000000000000000000016 /* Cleany.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+  AA0000000000000000000001 /* Project object */ = {isa = PBXProject; buildConfigurationList = AA0000000000000000000002 /* Project configurations */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en,ro,Base,); mainGroup = AA0000000000000000000003 /* Main */; productRefGroup = AA0000000000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (AA0000000000000000000005 /* Cleany */,); };
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+  AA0000000000000000000032 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000021 /* Assets.xcassets in Resources */,AA0000000000000000000022 /* PrivacyInfo.xcprivacy in Resources */,AA0000000000000000000023 /* mobile in Resources */,AA0000000000000000000024 /* InfoPlist.strings in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+  AA0000000000000000000030 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000020 /* Cleany.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin PBXVariantGroup section */
+  AA0000000000000000000015 /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (AA0000000000000000000017 /* en */,AA0000000000000000000018 /* ro */,); name = InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXVariantGroup section */
+/* Begin XCBuildConfiguration section */
+  AA0000000000000000000006 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; CLANG_ENABLE_MODULES = YES; }; };
+  AA0000000000000000000007 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; CLANG_ENABLE_MODULES = YES; VALIDATE_PRODUCT = YES; }; };
+  AA0000000000000000000040 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+   PRODUCT_BUNDLE_IDENTIFIER = com.rusbogdan.cleany.preview;
+   PRODUCT_NAME = Cleany;
+   TARGETED_DEVICE_FAMILY = "1,2";
+   SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+   SUPPORTS_MACCATALYST = NO;
+   INFOPLIST_FILE = Info.plist;
+   ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+   MARKETING_VERSION = 0.2.2;
+   CURRENT_PROJECT_VERSION = 4;
+   CODE_SIGN_STYLE = Automatic;
+  }; };
+  AA0000000000000000000041 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+   PRODUCT_BUNDLE_IDENTIFIER = com.rusbogdan.cleany;
+   PRODUCT_NAME = Cleany;
+   TARGETED_DEVICE_FAMILY = "1,2";
+   SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+   SUPPORTS_MACCATALYST = NO;
+   INFOPLIST_FILE = Info.plist;
+   ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+   MARKETING_VERSION = 0.2.2;
+   CURRENT_PROJECT_VERSION = 4;
+   CODE_SIGN_STYLE = Automatic;
+  }; };
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+  AA0000000000000000000002 /* Project configurations */ = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000006 /* Debug */,AA0000000000000000000007 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AA0000000000000000000008 /* Target configurations */ = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000040 /* Debug */,AA0000000000000000000041 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+ };
+ rootObject = AA0000000000000000000001 /* Project object */;
+}

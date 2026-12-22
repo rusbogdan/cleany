@@ -97,6 +97,6 @@ async function check(engine,dpr){
 }
 (async()=>{
   await check(chromium,1);
-  await check(webkit,2);
+  if(process.env.CHROMIUM_ONLY!=='1')await check(webkit,2);
   await check(chromium,3);
 })().catch(err=>{console.error(err);process.exitCode=1});

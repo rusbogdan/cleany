@@ -1,11 +1,11 @@
 {
   "name": "cleany",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "scripts": {
     "bake": "node scripts/bake.cjs && node scripts/cast.cjs && node scripts/objects.cjs",
     "test:layout": "node tests/layout.cjs",
-    "test": "node tests/game.cjs && node tests/campaign.cjs && node tests/audio.cjs",
+    "test": "node tests/locale.cjs && node tests/game.cjs && node tests/campaign.cjs && node tests/audio.cjs",
     "export": "node scripts/export.cjs"
   },
   "devDependencies": {
