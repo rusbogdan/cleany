@@ -24,9 +24,11 @@ const fs=require('node:fs');
       const data=await page.evaluate(async room=>{
         AudioGarden.configure(room,true,true,room===1);
         AudioGarden.start();
+        // Register every stop before the offline clock can run ahead under load.
+        const stops=Array.from({length:119},(_,i)=>offline.suspend((i+1)/10));
         const render=offline.startRendering();
         for(let i=1;i<120;i++){
-          await offline.suspend(i/10);
+          await stops[i-1];
           advance();
           if(i>=30&&i<110&&(i-30)%20<12)AudioGarden.touch(room*4+Math.floor((i-30)/20),1);
           if(i===110)AudioGarden.chime(true);

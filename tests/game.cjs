@@ -54,9 +54,9 @@ async function play(engine,small){
     await p.tap('#tune');
     assert.equal(await p.getAttribute('#tune','aria-pressed'),'false');
     await p.tap('#settings');
-    await p.locator('.row button').nth(1).tap();await p.locator('.row button').last().tap();
+    await p.locator('.row button').nth(1).tap();await p.selectOption('.language','ro');
     assert.equal(await p.getAttribute('html','lang'),'ro');
-    await photo('settings');await p.locator('.row button').last().tap();
+    await photo('settings');await p.selectOption('.language','en');
     await p.locator('.row button').nth(1).tap();await p.tap('#close');await p.tap('#tune');
 
     // Keep input on the visible board, including on extra-wide phones.

@@ -15,14 +15,14 @@ const fs = require('node:fs');
       await check(page,()=>page.getAttribute('html','lang'));
     } finally { await browser.close(); }
   }
-  const toggle=async p=>{await p.click('#settings');await p.locator('.row button').last().click()};
-  await run(['de','ro-MD','en'],async(p,lang)=>{
+  const choose=async(p,lang)=>{await p.click('#settings');await p.selectOption('.language',lang)};
+  await run(['zz','ro-MD','en'],async(p,lang)=>{
     assert.equal(await lang(),'ro');
     assert.deepEqual(await p.evaluate(()=>[...Book.scenes,...Book.tools,...Book.worlds].filter(i=>i.name.length!==2||!i.name.every(Boolean))),[]);
   });
-  await run(['fr'],async(p,lang)=>{
+  await run(['zz'],async(p,lang)=>{
     assert.equal(await lang(),'en');
-    await toggle(p);assert.equal(await lang(),'ro');
+    await choose(p,'ro');assert.equal(await lang(),'ro');
   });
   let legacy;
   await run(['en'],async(p,lang)=>{
@@ -47,9 +47,8 @@ const fs = require('node:fs');
     const data=await p.evaluate(()=>JSON.parse(localStorage['cleany-v1']));
     assert.deepEqual(data,legacy);
     assert.equal(await p.getAttribute('#tune','aria-pressed'),'false');
-    await toggle(p);
-    await p.locator('.row button').last().click();
-    assert.equal(await p.locator('.row button').last().textContent(),'System');
+    await choose(p,'system');
+    assert.equal(await p.inputValue('.language'),'system');
     await p.getByText('Privacy',{exact:true}).click();
     assert.match(await p.textContent('#content'),/office@timel.es/);
   });

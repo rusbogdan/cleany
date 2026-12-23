@@ -3,33 +3,40 @@ const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const sharp=require('sharp');
+const listings=require('../store/listings.json');
 const profiles={phone:[640,360,3],tablet7:[960,540,2],tablet10:[1280,720,2],
   iphone:[956,440,3],ipad:[1376,1032,2]};
 async function capture(){
  const browser=await chromium.launch();
  try{
   for(const [profile,[width,height,deviceScaleFactor]] of Object.entries(profiles)){
-   for(const locale of ['en-US','ro-RO']){
-    const dir='store/browser-previews/'+locale+'/'+profile;
-    fs.mkdirSync(dir,{recursive:true});
-    const p=await browser.newPage({viewport:{width,height},deviceScaleFactor,locale,
-      reducedMotion:'reduce',isMobile:true,hasTouch:true,offline:true});
-    const errors=[];
-    p.on('pageerror',e=>errors.push(e.message));
-    await p.goto(pathToFileURL('out/mobile/index.html').href);
-    await p.evaluate(()=>document.fonts.ready);
-    for(const [index,scene] of scenes.entries()){
-      await play(p,scene,index);
-      await p.waitForTimeout(450);
-      assert.equal(await p.getAttribute('html','lang'),locale.slice(0,2));
-      assert.deepEqual(errors,[]);
-      const photo=await p.screenshot();
-      await sharp(photo).removeAlpha().jpeg({quality:92,chromaSubsampling:'4:4:4'})
-        .toFile(dir+'/0'+(index+1)+'.jpg');
-    }
-    await p.close();console.log(dir);
+   if(process.argv[2] && process.argv[2]!==profile)continue;
+   const p=await browser.newPage({viewport:{width,height},deviceScaleFactor,locale:'en-US',
+     reducedMotion:'reduce',isMobile:true,hasTouch:true,offline:true});
+   const errors=[];
+   p.on('pageerror',e=>errors.push(e.message));
+   await p.goto(pathToFileURL('out/mobile/index.html').href);
+   await p.evaluate(()=>document.fonts.ready);
+   for(const [index,scene] of scenes.entries()){
+     await p.evaluate(()=>Language.select('en'));
+     await play(p,scene,index);
+     await p.waitForTimeout(500);
+     for(const locale of Object.keys(listings)){
+       const lang=locale.split('-')[0];
+       const dir='out/world-previews/'+locale+'/'+profile;
+       fs.mkdirSync(dir,{recursive:true});
+       await p.evaluate(async lang=>{
+         Language.select(lang);
+         await document.fonts.ready;
+         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+       },lang);
+       assert.equal(await p.getAttribute('html','lang'),lang);
+       assert.deepEqual(errors,[]);
+       await p.screenshot({path:dir+'/0'+(index+1)+'.jpg',type:'jpeg',quality:90});
+     }
+     console.log(profile,index+1,'of',scenes.length);
    }
+   await p.close();
   }
  }finally{await browser.close()}
 }

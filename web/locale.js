@@ -7,7 +7,7 @@ var Language = (function () {
   var saved = true;
   try {
     var value = localStorage.getItem(key);
-    if (value === 'en' || value === 'ro') mode = value;
+    if (Object.prototype.hasOwnProperty.call(languageNames, value)) mode = value;
     if (value === null) {
       // Old releases stored the displayed language even on first launch.
       // Preserve that display without guessing whether it was intentional.
@@ -22,7 +22,10 @@ var Language = (function () {
     if (!tags.length) tags = [navigator.language || ''];
     for (var i = 0; i < tags.length; i++) {
       var family = tags[i].toLowerCase().split(/[-_]/)[0];
-      if (family === 'ro' || family === 'en') return family;
+      if (family === 'fil') family = 'tl';
+      if (family === 'no') family = 'nb';
+      if (family === 'in') family = 'id';
+      if (Object.prototype.hasOwnProperty.call(languageNames, family)) return family;
     }
     return 'en';
   }
@@ -30,6 +33,7 @@ var Language = (function () {
   function refresh() {
     var lang = mode === 'system' ? system() : mode;
     document.documentElement.lang = lang;
+    document.documentElement.dir = /^(ar|fa|ur)$/.test(lang) ? 'rtl' : 'ltr';
     var sections = document.querySelectorAll('[data-language]');
     for (var i = 0; i < sections.length; i++) {
       var section = sections[i];
@@ -40,7 +44,7 @@ var Language = (function () {
   }
 
   function select(next) {
-    if (['en','ro','system'].indexOf(next) < 0) return;
+    if (next !== 'system' && !Object.prototype.hasOwnProperty.call(languageNames, next)) return;
     mode = next;
     try {
       localStorage.setItem(key, mode);
@@ -49,7 +53,16 @@ var Language = (function () {
     refresh();
   }
 
-  var api = {system: system, select: select, refresh: refresh};
+  // The original bilingual pairs are also used by the artwork and save tests.
+  // Never use a translated label as an identifier.
+  function text(pair) {
+    var lang = document.documentElement.lang;
+    if (lang === 'ro') return pair[1];
+    if (lang === 'en') return pair[0];
+    return translations[lang][pair[0]] || pair[0];
+  }
+
+  var api = {text: text, names: languageNames, system: system, select: select, refresh: refresh};
   window.addEventListener('languagechange', refresh);
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', function () {

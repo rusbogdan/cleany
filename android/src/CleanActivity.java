@@ -147,7 +147,7 @@ public final class CleanActivity extends Activity {
         Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(settings.getUserAgentString());
         if (engine.find() && Integer.parseInt(engine.group(1)) < 88) {
             web.loadDataWithBaseURL("https://" + ASSET_HOST + "/",
-                    NativeLanguage.updatePage(NativeLanguage.romanian(systemLocales())),
+                    NativeLanguage.updatePage(NativeLanguage.choose(systemLocales())),
                     "text/html", "UTF-8", null);
         } else web.loadUrl("https://" + ASSET_HOST + "/index.html");
     }

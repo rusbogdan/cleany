@@ -2,20 +2,20 @@ package com.rusbogdan.cleany;
 
 public class NativeLanguageTest {
     public static void main(String[] args) {
-        check(true, "fr-FR", "ro-MD", "en-US");
-        check(true, "ro-Latn-RO");
-        check(false, "de", "en-GB", "ro");
-        check(false, "rom", "it");
-        check(false);
-        System.out.println("PASS native fallback order, update page");
-    }
-
-    private static void check(boolean expected, String... tags) {
-        boolean ro = NativeLanguage.romanian(tags);
-        String notice = NativeLanguage.updatePage(ro);
-        if (ro != expected || !notice.contains(expected
-                ? "lang='ro' data-language>Actualizează" : "lang='en' data-language>Update")
-                || !notice.contains(expected ? "lang='en' data-language hidden" : "lang='ro' data-language hidden"))
-            throw new AssertionError(String.join(",", tags));
+        String[] codes = "en ro ar bn da de es fa fr hi id it ja ko mr ms nb nl pl pt ru sv ta te th tl tr uk ur vi zh".split(" ");
+        for (int i = 0; i < codes.length; ++i) {
+            String code = codes[i];
+            int choice = NativeLanguage.choose("zz-ZZ", code + "-Latn", "en-US");
+            String notice = NativeLanguage.updatePage(choice);
+            if (choice != i || !notice.contains("lang='" + code + "' data-language>")
+                    || notice.split("data-language>").length != 2)
+                throw new AssertionError(code);
+        }
+        for (String pair : new String[]{"no nb", "in id", "fil tl", "zz en"}) {
+            String[] tags = pair.split(" ");
+            if (NativeLanguage.choose(tags[0]) != NativeLanguage.choose(tags[1]))
+                throw new AssertionError(pair);
+        }
+        System.out.println("PASS 31 native locales and 4 fallback cases");
     }
 }

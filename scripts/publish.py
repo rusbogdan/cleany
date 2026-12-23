@@ -87,7 +87,7 @@ def bundle(file):
     manifest(ET.fromstring(xml))
     (out / (file.stem + ".xml")).write_bytes(xml)
     assets = {f.relative_to(mobile).as_posix():f for f in mobile.rglob("*") if f.is_file()}
-    require("index.html" in assets and "locale.js" in assets, "Missing game")
+    require("index.html" in assets and "locale.js" in assets and "world.js" in assets, "Missing game")
     with ZipFile(file) as z:
         prefix = "base/assets/web/"
         require({s[len(prefix):] for s in z.namelist() if s.startswith(prefix)} == assets.keys(), "Asset list")
@@ -203,9 +203,36 @@ def ios(archive):
         print(digest(ipa), ipa)
 
 
+def review_media():
+    """Package verified browser captures separately from native release binaries."""
+    run("node", "scripts/check-media.cjs", "--all")
+    locales = json.loads(Path("store/listings.json").read_text(encoding="utf8"))
+    for platform, profiles in [("play", ["phone", "tablet7", "tablet10"]), ("apple", ["iphone", "ipad"])]:
+        path = out / f"{label}-{platform}-review.zip"
+        files = [Path("store/listings.json"), *sorted(Path("store/media").glob("*.png")),
+                 Path(f"ios/Assets.xcassets/AppIcon.appiconset/{name}.png")]
+        with ZipFile(path, "w") as archive:
+            archive.writestr("README.txt", "Browser previews only. Review translations and verify on native devices before submission. See publication.md in the repository.")
+            for locale in locales:
+                for profile in profiles:
+                    for n in range(1, 9):
+                        src = out / "world-previews" / locale / profile / f"{n:02}.jpg"
+                        files.append(src)
+                        if locale in ("en-US", "ro-RO") or (profile == "phone" and n == 1):
+                            dest = Path("store/browser-previews") / locale / profile / src.name
+                            dest.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copyfile(src, dest)
+            for item in files:
+                archive.write(item, item.relative_to(out) if out in item.parents else item)
+            archive.writestr("SHA256SUMS", "".join(
+                f"{digest(item)}  {(item.relative_to(out) if out in item.parents else item).as_posix()}\n"
+                for item in files))
+        print(digest(path), path)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["preflight","android","verify","sign","simulator","archive","screens"])
+    parser.add_argument("action", choices=["preflight","android","verify","sign","simulator","archive","screens","media"])
     for flag in ["keystore","alias","fingerprint"]:
         parser.add_argument("--"+flag)
     args = parser.parse_args()
@@ -215,7 +242,9 @@ if __name__ == "__main__":
     elif args.action == "screens":
         stage()
         run("node", "scripts/screenshots.cjs")
-        run("node", "scripts/check-media.cjs")
+        review_media()
+    elif args.action == "media":
+        review_media()
     else:
         run("node", "scripts/check-media.cjs")
         if args.action == "android":

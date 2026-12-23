@@ -52,12 +52,12 @@
     data.lang=Number(lang==='ro'); preference=mode; stored=saved;
   };
   Language.refresh();
-  const tr=k=>words[k][data.lang];
+  const tr=k=>Language.text(words[k]);
   const img=i=>'art/'+i+'.webp';
   let room=data.room,job=scenes[room],tool=0,patches=[],total,left,percent=0,pointer=null,prev,mode=null;
   let chapter=-1,loading=false;
   const activeTool=()=>tools[job.kit[tool]];
-  const story=()=>room<2?tr('story'+room):Book.names[job.who]+' · '+worlds[job.world].name[data.lang];
+  const story=()=>room<2?tr('story'+room):Book.names[job.who]+' · '+Language.text(worlds[job.world].name);
   let saveTimer,winTimer,promptTimer,advanceTimer,misses=0;
   const sprites={},atlas=new Image();
   atlas.src=img('atlas');
@@ -82,22 +82,21 @@
     $('tune').setAttribute('aria-pressed',String(data.music));
   }
   function labels(){
-    document.documentElement.lang=data.lang?'ro':'en';
-    $('title').firstChild.textContent=job.name[data.lang];
+    $('title').firstChild.textContent=Language.text(job.name);
     $('story').textContent=story();
     for(const [id,k] of Object.entries({home:'rooms',tune:'music',settings:'settings',hint:'hint',close:'close',meter:'progress'})){
       $(id).setAttribute('aria-label',tr(k));
     }
     [...$('tray').children].forEach((b,i)=>{
-      b.title=tools[job.kit[i]].name[data.lang];b.setAttribute('aria-label',b.title);
+      b.title=Language.text(tools[job.kit[i]].name);b.setAttribute('aria-label',b.title);
     });
     action();
   }
   function action(){
     const message=room<2?tr(tool===3&&room?'scrape':'action'+tool):
-      tool===3?finishLabels[job.finish][data.lang]:tr(['clear','wash','scrub'][tool]);
+      tool===3?Language.text(finishLabels[job.finish]):tr(['clear','wash','scrub'][tool]);
     $('action').textContent=percent===100?tr('done'):message;
-    $('toolName').textContent=room>=2&&percent!==100?activeTool().name[data.lang]:'';
+    $('toolName').textContent=room>=2&&percent!==100?Language.text(activeTool().name):'';
     const friend=$('friend');
     if(room>=2){
       const pose=percent===100?2:[0,1,3,0][tool];
@@ -175,7 +174,7 @@
     }
     for(const id of target.kit){const asset=new Image();asset.src=img(id);assets.push(asset)}
     try{await Promise.all(assets.map(asset=>asset.decode()))}
-    catch(e){$('loading').textContent=data.lang?'Nu se poate încărca jocul.':'Could not load the game art.';throw e}
+    catch(e){$('loading').textContent=Language.text(['Could not load the game art.','Nu se poate încărca jocul.']);throw e}
     if(!sprites.star)for(const [name,info] of Object.entries(icons))sprites[name]=tile(info);
     room=n;job=target;
     if(reset)data.saves[n]={star:!!data.saves[n]?.star};
@@ -439,7 +438,7 @@
       const {name,item,bg}=scenes[i],pc=data.saves[i]?.percent||0;
       const b=button(parent,'',()=>openRoom(i,pc===100),css);
       b.dataset.job=i;
-      b.innerHTML='<img alt="" src="'+img('thumb-'+(item||bg))+'"><b>'+name[data.lang]+'</b><span>'+
+      b.innerHTML='<img alt="" src="'+img('thumb-'+(item||bg))+'"><b>'+Language.text(name)+'</b><span>'+
         (earned(i)?'★ ':'')+(pc===100?tr('replay'):pc+'%')+'</span>';
     }
     if(chapter===-1){
@@ -450,11 +449,11 @@
       worlds.forEach((world,i)=>{
         const b=button(grid,'',()=>go(i),'world');
         b.dataset.world=i;
-        b.innerHTML='<img alt="" src="'+img('thumb-r'+(i*2))+'"><b>'+world.name[data.lang]+'</b><span>'+marks(i*10+2,10)+'</span>';
+        b.innerHTML='<img alt="" src="'+img('thumb-r'+(i*2))+'"><b>'+Language.text(world.name)+'</b><span>'+marks(i*10+2,10)+'</span>';
       });
     }else{
       const start=chapter*10+2;
-      $('heading').textContent=worlds[chapter].name[data.lang];
+      $('heading').textContent=Language.text(worlds[chapter].name);
       button(top,'‹ '+tr('all'),()=>go(-1),'primary');
       add('b','stars',top).textContent=marks(start,10);
       const arrows=add('div','arrows',top);
@@ -484,9 +483,15 @@
       for(const k of ['music','sound','language']){
         const row=add('div','row');add('span','',row).textContent=tr(k);
         if(k==='language'){
-          const value=preference==='system'?tr('system'):data.lang?'Română':'English';
-          button(row,value,()=>Language.select(preference==='system'?(data.lang?'en':'ro'):
-            data.lang===Number(Language.system()==='ro')?'system':Language.system()));
+          const selector=add('select','language',row);
+          selector.setAttribute('aria-label',tr('language'));
+          selector.add(new Option(tr('system'),'system'));
+          for(const [code,name] of Object.entries(Language.names)){
+            const option=new Option(name,code);
+            option.lang=code;option.dir='auto';selector.add(option);
+          }
+          selector.value=preference;
+          selector.onchange=()=>Language.select(selector.value);
           if(!stored)add('p').textContent=tr('unsaved');
         }
         else button(row,tr(data[k]?'on':'off'),()=>toggle(k),data[k]?'on':'');
@@ -503,7 +508,7 @@
       button(pair,tr('cancel'),close);button(pair,tr('restart'),()=>openRoom(room,true),'primary');
     }else{
       add('div').innerHTML='<svg class="trophy"><use href="#star"/></svg>';
-      add('p').textContent=room<2?tr('win'+room):job.name[data.lang]+' · '+story();
+      add('p').textContent=room<2?tr('win'+room):Language.text(job.name)+' · '+story();
       const pair=add('div','pair');
       button(pair,tr('replay'),()=>openRoom(room,true));
       const next=(room+1)%scenes.length;

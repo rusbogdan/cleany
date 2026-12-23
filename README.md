@@ -12,7 +12,7 @@
 
 **0.2.1** is a free, offline cleaning and restoration game set in [Puzzley’s Alidomia](https://github.com/rusbogdan/puzzley/blob/main/docs/alidomia.md). Tap the house to explore all 122 jobs. Each of the 12 worlds has two rooms and eight objects, alongside the two original starter rooms. All are available immediately. Each completed job earns a permanent star.
 
-Drag a tool from the tray or pick one and swipe over the mess. Tap the lamp for a hint. Progress saves locally. The gear opens language, audio and restart controls. English and Romanian are included.
+Drag a tool from the tray or pick one and swipe over the mess. Tap the lamp for a hint. Progress saves locally. The gear opens language, audio and restart controls. The 0.3.0 candidate supports 31 languages and a System setting.
 
 ![Moon Palace on a wide screen](docs/moon-palace.jpg)
 

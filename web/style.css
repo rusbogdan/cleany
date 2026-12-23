@@ -168,3 +168,12 @@ section button{border:2px solid #67351e;border-radius:1em;box-shadow:0 4px #8946
  .library .worldgrid.jobs{row-gap:.64em}
  .library .worldgrid.jobs .job{gap:.15em}
 }
+
+.row{flex-wrap:wrap}
+.language{font:inherit;max-width:100%;min-height:44px;color:inherit;background:#fff9e2;border:2px solid #67351e;border-radius:1em;padding:.35em}
+#content button,#heading,#content p{overflow-wrap:anywhere;max-width:100%}
+#toolName{overflow-wrap:anywhere}
+[dir=rtl] #play{direction:ltr}
+[dir=rtl] #task,[dir=rtl] #story,[dir=rtl] #title span{direction:rtl}
+[dir=rtl] #close{left:.55em;right:auto}
+[dir=rtl] .arrows button{transform:scaleX(-1)}
